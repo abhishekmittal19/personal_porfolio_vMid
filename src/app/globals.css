@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f6f6f2;
+    color: #0c0c0e;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #070709;
+    color: #f4f4f0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Signature horizontal gradient-fade headings */
+.heading-fade {
+  background: linear-gradient(90deg, #0c0c0e 0%, #52525b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .heading-fade {
+  background: linear-gradient(90deg, #ffffff 0%, #9ca3af 70%, #52525b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle architectural grid */
+.bg-arch-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(12, 12, 14, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 12, 14, 0.045) 1px, transparent 1px);
+}
+
+.dark .bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+/* Subtle dot grain overlay */
+.bg-noise {
+  background-image: radial-gradient(rgba(201, 243, 29, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c9f31d;
+}
+
+/* Command palette root */
+[cmdk-root] {
+  width: 100%;
+}
+
+/* Print / PDF Resume support */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  section {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+    break-inside: avoid;
+  }
+}
